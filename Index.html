@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="GUNDREDDY KARTHIK - Aspiring AI Engineer and Machine Learning Developer. Explore my skills, projects and journey.">
+  <title>GUNDREDDY KARTHIK | AI Engineer</title>
+
+  <style>
+    :root {
+      --bg: #080b18;
+      --surface: #12172b;
+      --border: #292e50;
+      --purple: #a78bfa;
+      --blue: #60a5fa;
+      --pink: #ec4899;
+      --text: #f8fafc;
+      --muted: #aeb6cc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1100px, 88%);
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,11,24,.9);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      background: linear-gradient(90deg,var(--purple),var(--blue));
+      color: transparent;
+      background-clip: text;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--purple);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 18px;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 20%, #7039ba35, transparent 35%),
+        radial-gradient(circle at 10% 80%, #1766a435, transparent 40%);
+    }
+
+    .hero-content {
+      padding: 90px 0;
+    }
+
+    .status {
+      display: inline-block;
+      border: 1px solid #7053a9;
+      background: #a78bfa12;
+      color: #c5afff;
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 75px);
+      line-height: 1.13;
+      letter-spacing: -2px;
+      max-width: 850px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg,#a78bfa,#60a5fa,#ec4899);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 25px 0;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 9px;
+      background: linear-gradient(100deg,#8056dc,#3978e8);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      transition: transform .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #7659ad;
+    }
+
+    .hero-note {
+      margin-top: 35px;
+      color: #818ba8;
+      font-size: 12px;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 85px 0;
+      scroll-margin-top: 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-heading small {
+      color: var(--purple);
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px,5vw,38px);
+      margin-top: 8px;
+    }
+
+    .section-heading h2 span {
+      color: var(--purple);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .glass {
+      background: linear-gradient(145deg,#171d38,#101528);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 28px;
+    }
+
+    .glass p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .about-info {
+      display: grid;
+      gap: 15px;
+    }
+
+    .info-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .info-item:last-child {
+      border: none;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--purple);
+      font-size: 13px;
+    }
+
+    .info-item span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Skills */
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+      gap: 17px;
+    }
+
+    .skill-card {
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      transition: .25s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+    }
+
+    .skill-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      color: #d8cbff;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Projects */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: .25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+    }
+
+    .project-top {
+      height: 130px;
+      display: grid;
+      place-items: center;
+      font-size: 48px;
+      background: linear-gradient(135deg,#33215f,#153b69);
+    }
+
+    .project-body {
+      padding: 22px;
+    }
+
+    .project-body h3 {
+      color: #d8cbff;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 15px;
+    }
+
+    .project-tags span {
+      color: #c4b5fd;
+      background: #a78bfa15;
+      border-radius: 20px;
+      padding: 4px 9px;
+      font-size: 10px;
+    }
+
+    /* Education and certificates */
+
+    .timeline {
+      border-left: 2px solid #7356bb;
+      padding-left: 25px;
+      margin-left: 8px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      background: var(--purple);
+      border-radius: 50%;
+      left: -32px;
+      top: 8px;
+    }
+
+    .timeline-item h3 {
+      font-size: 17px;
+      color: #d8cbff;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    /* Contact */
+
+    .contact-box {
+      text-align: center;
+      padding: 45px 20px;
+      border: 1px solid #47316d;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at center,#512b7c40,transparent 75%);
+    }
+
+    .contact-box h2 {
+      font-size: 32px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 15px auto;
+      max-width: 550px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 25px;
+      color: #8c95ad;
+      font-size: 12px;
+    }
+
+    /* Mobile */
+
+    @media(max-width:700px) {
+      .navbar {
+        min-height: 65px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 0 20px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 78vh;
+      }
+
+      .hero-content {
+        padding: 65px 0;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+
+    /* Scroll reveal */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease,transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home">G.K.</a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div class="status">
+        ✦ ASPIRING AI / ML ENGINEER
+      </div>
+
+      <h1>
+        Hi, I'm <span class="gradient">Karthik.</span>
+        <br>
+        Building the Future with AI.
+      </h1>
+
+      <p>
+        I'm a Computer Science student passionate about
+        Artificial Intelligence, Machine Learning and
+        Generative AI. I enjoy learning new technologies
+        and building intelligent solutions for real-world
+        problems.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn">Explore Projects ↗</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+
+      <div class="hero-note">
+        PYTHON · MACHINE LEARNING · DEEP LEARNING · GEN AI
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+      <div class="section-heading reveal">
+        <small>GET TO KNOW ME</small>
+        <h2>About <span>Me</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass reveal">
+          <h3>My Introduction</h3>
+          <p>
+            Hello! I'm GUNDREDDY KARTHIK, a Computer
+            Science student specializing in Artificial
+            Intelligence and Machine Learning.
+          </p>
+          <p>
+            I'm developing my knowledge in Python,
+            Java, Data Structures, Machine Learning,
+            Deep Learning and Generative AI.
+          </p>
+          <p>
+            My ambition is to become an AI Engineer
+            and create useful, innovative technology
+            solutions that solve real-world challenges.
+          </p>
+        </div>
+
+        <div class="glass about-info reveal">
+          <div class="info-item">
+            <strong>CAREER GOAL</strong>
+            <span>AI / ML Engineer</span>
+          </div>
+          <div class="info-item">
+            <strong>EDUCATION</strong>
+            <span>B.Tech – Computer Science</span>
+          </div>
+          <div class="info-item">
+            <strong>FOCUS</strong>
+            <span>Artificial Intelligence & ML</span>
+          </div>
+          <div class="info-item">
+            <strong>LEARNING</strong>
+            <span>Deep Learning & Generative AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-heading reveal">
+        <small>WHAT I WORK WITH</small>
+        <h2>Technical <span>Skills</span></h2>
+      </div>
+
+      <div class="skill-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">🐍</div>
+          <h3>Python</h3>
+          <p>Programming and problem solving.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">☕</div>
+          <h3>Java</h3>
+          <p>Object-oriented programming and DSA.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">🤖</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Exploring intelligent applications.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">📊</div>
+          <h3>Machine Learning</h3>
+          <p>Learning predictive modelling and algorithms.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">🧠</div>
+          <h3>Deep Learning</h3>
+          <p>Learning neural networks and deep models.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">✨</div>
+          <h3>Generative AI</h3>
+          <p>Exploring LLMs and AI-powered tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-heading reveal">
+        <small>MY WORK</small>
+        <h2>Featured <span>Projects</span></h2>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card reveal">
+          <div class="project-top">📈</div>
+          <div class="project-body">
+            <h3>Student Marks Prediction</h3>
+            <p>
+              An academic machine learning project
+              focused on predicting student performance.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Machine Learning</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">💬</div>
+          <div class="project-body">
+            <h3>AI Chatbot</h3>
+            <p>
+              Exploring intelligent conversational
+              systems and AI-powered responses.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Generative AI</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">🎬</div>
+          <div class="project-body">
+            <h3>AI Video Generation Agent</h3>
+            <p>
+              Exploring an AI workflow for creating
+              Telugu video concepts, voice and visuals.
+            </p>
+            <div class="project-tags">
+              <span>AI Agents</span>
+              <span>Automation</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+    <div class="container">
+      <div class="section-heading reveal">
+        <small>MY JOURNEY</small>
+        <h2>Education & <span>Certifications</span></h2>
+      </div>
+
+      <div class="glass reveal">
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <h3>B.Tech – Computer Science</h3>
+            <p>
+              Specialization in Artificial Intelligence
+              and Machine Learning.
+            </p>
+            <p>Currently pursuing.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Python Programming – HackerRank</h3>
+            <p>Python programming certification.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Data Structures and Algorithms – Java</h3>
+            <p>Brainovision course learning.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Agile Software Project: Software Design</h3>
+            <p>Course learning and software design concepts.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="section-heading">
+          <small>GET IN TOUCH</small>
+          <h2>Let's Build Something <span>Amazing.</span></h2>
+        </div>
+
+        <p>
+          Interested in AI, Machine Learning,
+          collaboration and learning opportunities?
+          Let's connect and grow together.
+        </p>
+
+        <div class="social-links">
+          <a class="btn"
+            href="https://github.com/gundreddykarthik"
+            target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+
+          <a class="btn btn-outline"
+            href="https://www.linkedin.com/"
+            target="_blank" rel="noopener">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year">2026</span> GUNDREDDY KARTHIK.
+  Built with passion for AI and Technology.
+</footer>
+
+<script>
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.getElementById("nav");
+
+  menuBtn.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    });
+  });
+
+  // Reveal sections during scrolling
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+
+  // Automatic current year
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
